@@ -6,6 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="7527ebfb-54cd-445f-8ca1-e35883ac25e8" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/banner/img_2.jpg)" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/images/common/img_2.jpeg" beforeDir="false" afterPath="$PROJECT_DIR$/images/common/img_2.jpeg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -76,7 +78,7 @@
       <option name="presentableId" value="Default" />
       <updated>1788083039091</updated>
       <workItem from="1788083041669" duration="2455000" />
-      <workItem from="1788090555527" duration="4208000" />
+      <workItem from="1788090555527" duration="4851000" />
     </task>
     <servers />
   </component>
