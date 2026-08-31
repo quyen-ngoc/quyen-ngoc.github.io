@@ -96,7 +96,15 @@
 }
 
 #giftregistry {
-    background-image: url("../images/gift-background-img.jpg")
+    background-image: url('images/common/img_10.jpg') !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-attachment: scroll !important;
+    position: relative !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    height: auto !important;
 }
 
 @media (min--moz-device-pixel-ratio:1.3),
@@ -4099,10 +4107,9 @@ section.side-flowers {
 }
 
 .giftregistry-overlay {
-    background: #fff;
-    backdrop-filter: blur(2px);
+    background: transparent !important;
     width: 100%;
-    padding: 100px 0;
+    padding: 0;
 }
 
 #giftregistry .section-title-lg {
@@ -4114,57 +4121,93 @@ section.side-flowers {
 }
 
 .wedding-event-card {
-    background: rgba(255, 255, 255, 0.12) !important;
-    backdrop-filter: blur(16px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    background: #ffffff !important;
+    border: 1px solid #fce4ec !important;
     border-radius: 20px !important;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.25) !important;
+    box-shadow: 0 12px 35px rgba(212, 106, 132, 0.1) !important;
     padding: 40px 30px !important;
     text-align: center;
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition: all 0.3s ease;
     height: 100%;
+    position: relative;
+}
+
+.wedding-event-card::before {
+    display: none !important;
 }
 
 .wedding-event-card:hover {
-    transform: translateY(-8px);
-    background: rgba(255, 255, 255, 0.2) !important;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.3) !important;
+    transform: translateY(-6px);
+    box-shadow: 0 18px 45px rgba(212, 106, 132, 0.18) !important;
+    border-color: #f8bbd0 !important;
 }
 
 .wedding-event-card h3 {
-    color: #fff !important;
+    color: #d46a84 !important;
     font-size: 20pt;
-    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
 }
 
 .wedding-event-card p {
-    color: rgba(255,255,255,0.9) !important;
+    color: #6b535b !important;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
 }
 
 .wedding-event-card strong {
-    color: #fff !important;
+    color: #4a353c !important;
+    font-weight: 600;
 }
 
 .wedding-event-card .rounded-circle {
-    border: 3px solid rgba(255,255,255,0.4);
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border: 3px solid #fce4ec;
+    box-shadow: 0 4px 15px rgba(212, 106, 132, 0.15);
+}
+
+.wedding-event-card .info {
+    margin-top: 25px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 .wedding-event-card .info .btn {
-    border-radius: 30px !important;
+    border-radius: 50px !important;
     padding: 10px 22px !important;
-    background: linear-gradient(135deg, rgba(246,184,200,0.9), rgba(118,216,208,0.9)) !important;
-    border: 1px solid rgba(255,255,255,0.3) !important;
-    color: #fff !important;
+    background: #fff0f3 !important;
+    border: 1px solid #f8bbd0 !important;
+    color: #d46a84 !important;
     font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    backdrop-filter: blur(4px);
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .wedding-event-card .info .btn:hover {
+    background: #d46a84 !important;
+    color: #fff !important;
+    border-color: #d46a84 !important;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3) !important;
+    box-shadow: 0 6px 15px rgba(212, 106, 132, 0.3) !important;
+}
+
+.wedding-event-card .info .btn.btn-primary {
+    background: #d46a84 !important;
+    color: #fff !important;
+    border: none !important;
+}
+
+.wedding-event-card .info .btn.btn-primary:hover {
+    background: #bd526e !important;
+    color: #fff !important;
 }
 
 #giftregistry .events-boxs{
@@ -4174,19 +4217,14 @@ section.side-flowers {
     margin: 0 auto;
 }
 
-#giftregistry .section-title-lg {
-    color: #3d5963 !important;
-}
-
-#giftregistry .section-desc {
-    color: #5a6b73 !important;
-}
-
 .wedding-gifts {
     list-style: none;
     margin-bottom: 35px;
     margin-top: 15px;
-    padding: 0
+    padding: 15px;
+    display: flex;
+    gap: 30px;
+    margin-bottom: 0;
 }
 
 .wedding-gifts li {
@@ -4202,6 +4240,7 @@ section.side-flowers {
     box-shadow: 0 15px 35px rgba(142, 174, 186, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     z-index: 2;
+    width: calc(50% - 15px);
 }
 
 .wedding-gifts li .neela-style {
@@ -4276,6 +4315,14 @@ section.side-flowers {
 		/*border-radius: 50%;*/
 		max-width: 100% !important;
 	}
+    .wedding-gifts {
+        display: block;
+        gap: 0;
+        margin-bottom: 0;
+    }
+    .wedding-gifts li {
+        width: 100%;
+    }
 }
 
 .wedding-gifts li .info {
@@ -4333,31 +4380,31 @@ section.side-flowers {
     color: #3d5963;
 }
 
-.wedding-gifts li:hover {
+.wedding-gifts li {
     transform: translateY(-10px);
     box-shadow: 0 25px 50px rgba(142, 174, 186, 0.15);
     border-color: rgba(142, 174, 186, 0.45) !important;
 }
 
-.wedding-gifts li:hover .neela-style {
+.wedding-gifts li .neela-style {
     height: auto
 }
 
-.wedding-gifts li:hover .neela-style .h-lines {
+.wedding-gifts li .neela-style .h-lines {
     border-top-color: #8eaeba;
     border-bottom-color: #8eaeba
 }
 
-.wedding-gifts li:hover .neela-style .v-lines {
+.wedding-gifts li .neela-style .v-lines {
     border-left-color: #8eaeba;
     border-right-color: #8eaeba
 }
 
-.wedding-gifts li:hover .info {
+.wedding-gifts li .info {
     -khtml-opacity: 1;
     -moz-opacity: 1;
     opacity: 1;
-    top: 20px;
+    top: 5px;
     float: none;
     max-height: 500px;
 }

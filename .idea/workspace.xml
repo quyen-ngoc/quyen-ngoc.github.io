@@ -18,7 +18,7 @@
     <execution />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="87" />
+    <option name="cachedIndexableFilesCount" value="90" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -78,7 +78,8 @@
       <updated>1788083039091</updated>
       <workItem from="1788083041669" duration="2455000" />
       <workItem from="1788090555527" duration="6994000" />
-      <workItem from="1788136484976" duration="2851000" />
+      <workItem from="1788136484976" duration="7128000" />
+      <workItem from="1788151900928" duration="3330000" />
     </task>
     <servers />
   </component>
