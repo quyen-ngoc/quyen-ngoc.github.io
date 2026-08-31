@@ -528,6 +528,19 @@ section {
     opacity: .8
 }
 
+#gallery.bg-color-overlay::before, #gallery.bg-color-overlay::after {
+    display: none;
+}
+#gallery.bg-color-overlay{
+    background: rgba(255, 192, 203, 0.2);
+}
+#gallery .section-title{
+    color: #eda2b6;
+}
+#gallery .section-title::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='189' height='26' viewBox='0 0 189 26'%3E%3Cpath fill='none' fill-rule='evenodd' stroke='%23eda2b6' stroke-width='1.5px' d='M86.19%2C2.362L96.98%2C13%2C86.19%2C23.634%2C75.4%2C13Z'/%3E%3Cpath fill='none' fill-rule='evenodd' stroke='%23eda2b6' stroke-width='1.5px' d='M94.985%2C2.362L105.775%2C13%2C94.985%2C23.634%2C84.2%2C13Z'/%3E%3Cpath fill='none' fill-rule='evenodd' stroke='%23eda2b6' stroke-width='1.5px' d='M103.78%2C2.362L114.57%2C13%2C103.78%2C23.634%2C92.991%2C13Z'/%3E%3Cpath fill-rule='evenodd' fill='%23eda2b6' d='M120%2C14V13H523v1H120Z'/%3E%3Cpath fill-rule='evenodd' fill='%23eda2b6' d='M-331%2C14V13H69v1H-331Z'/%3E%3C/svg%3E");
+}
+
 .center {
     float: none;
     text-align: center;
@@ -4076,13 +4089,97 @@ section.side-flowers {
 #giftregistry {
     background-repeat: no-repeat;
     background-size: cover;
-    background-position: center center
+    background-position: center center;
+    position: relative;
+}
+
+#giftregistry::before,
+#giftregistry::after {
+    display: none;
+}
+
+.giftregistry-overlay {
+    background: #fff;
+    backdrop-filter: blur(2px);
+    width: 100%;
+    padding: 100px 0;
+}
+
+#giftregistry .section-title-lg {
+    color: #fff !important;
+}
+
+#giftregistry .section-desc {
+    color: rgba(255,255,255,0.85) !important;
+}
+
+.wedding-event-card {
+    background: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25) !important;
+    padding: 40px 30px !important;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    height: 100%;
+}
+
+.wedding-event-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3) !important;
+}
+
+.wedding-event-card h3 {
+    color: #fff !important;
+    font-size: 20pt;
+    margin-bottom: 12px;
+}
+
+.wedding-event-card p {
+    color: rgba(255,255,255,0.9) !important;
+}
+
+.wedding-event-card strong {
+    color: #fff !important;
+}
+
+.wedding-event-card .rounded-circle {
+    border: 3px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.wedding-event-card .info .btn {
+    border-radius: 30px !important;
+    padding: 10px 22px !important;
+    background: linear-gradient(135deg, rgba(246,184,200,0.9), rgba(118,216,208,0.9)) !important;
+    border: 1px solid rgba(255,255,255,0.3) !important;
+    color: #fff !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    backdrop-filter: blur(4px);
+}
+
+.wedding-event-card .info .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3) !important;
 }
 
 #giftregistry .events-boxs{
-	background-color: rgb(61 89 99 / 80%);
-	color: #fff;
-    padding: 50px 30px!important;
+	background-color: transparent;
+	color: #3d5963;
+    padding: 50px 10px!important;
+    margin: 0 auto;
+}
+
+#giftregistry .section-title-lg {
+    color: #3d5963 !important;
+}
+
+#giftregistry .section-desc {
+    color: #5a6b73 !important;
 }
 
 .wedding-gifts {
@@ -4095,10 +4192,16 @@ section.side-flowers {
 .wedding-gifts li {
     position: relative;
     display: block;
-    color: #8eaeba;
-    background-color: #fff;
+    color: #3d5963;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
     padding: 35px;
-    margin-bottom: 35px
+    margin-bottom: 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 15px 35px rgba(142, 174, 186, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 2;
 }
 
 .wedding-gifts li .neela-style {
@@ -4202,6 +4305,38 @@ section.side-flowers {
     margin: 20px 10px;
     max-width: 205px;
     font-size: .93rem;
+    border-radius: 30px;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #f6b8c8, #76d8d0) !important;
+    border: none !important;
+    color: #fff !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(246, 184, 200, 0.3);
+}
+
+.wedding-gifts li .info .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(118, 216, 208, 0.4);
+    background: linear-gradient(135deg, #76d8d0, #f6b8c8) !important;
+}
+
+.wedding-gifts li .event-item-content h3 {
+    color: #3d5963;
+}
+
+.wedding-gifts li .event-item-content p {
+    color: #5a6b73;
+}
+
+.wedding-gifts li .event-item-content strong {
+    color: #3d5963;
+}
+
+.wedding-gifts li:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(142, 174, 186, 0.15);
+    border-color: rgba(142, 174, 186, 0.45) !important;
 }
 
 .wedding-gifts li:hover .neela-style {
@@ -7517,6 +7652,31 @@ textarea.form-control {
   #gallery .gallery-container .grid a {
     display: block;
     z-index: 10;
+  }
+  
+  #gallery .gallery-container .grid img {
+    background-color: #ffffff !important;
+    padding: 10px 10px 10px 10px !important;
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+    transform: rotate(var(--rotation, 0deg));
+    border-radius: 4px;
+  }
+
+  #gallery .gallery-container .grid:nth-child(even) img {
+    --rotation: 1.2deg;
+  }
+
+  #gallery .gallery-container .grid:nth-child(odd) img {
+    --rotation: -1.2deg;
+  }
+
+  #gallery .gallery-container .grid img:hover {
+    transform: scale(1.05) rotate(0deg) translateY(-8px) !important;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    z-index: 20;
+    position: relative;
   }
   
   #gallery .video-play-btn {
