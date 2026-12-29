@@ -83,6 +83,7 @@
     const hasCover = !!document.querySelector(".slr-ui-open-button");
     if (!hasCover) {
       syncViewportClass();
+      window.dispatchEvent(new Event("resize"));
       initAutoScroll();
     }
     initOpenButton();
@@ -367,6 +368,7 @@
         zenView.style.setProperty("height", "auto", "important");
       }
       syncViewportClass();
+      window.dispatchEvent(new Event("resize"));
 
       // 5. Start music if available
       const audio = document.querySelector("audio");
@@ -468,17 +470,49 @@
     setInterval(update, 1000);
   }
 
-  // 4b. Open Google Maps link when clicking the map / "Xem chỉ đường" overlay
+  // 4b. Open Google Maps link when clicking the map / "Xem chỉ đường" overlay + fix iframe zoom bug on mobile
   function initMapLink() {
     const mapUrl = cfg.events && cfg.events.ceremony && cfg.events.ceremony.mapUrl;
-    if (!mapUrl) return;
     const iframe = document.querySelector('iframe[title="Google Map"]');
     if (!iframe || !iframe.parentElement) return;
     const container = iframe.parentElement;
-    container.style.cursor = "pointer";
-    container.addEventListener("click", () => {
-      window.open(mapUrl, "_blank", "noopener,noreferrer");
-    });
+
+    // Fix Chromium bug where cross-origin <iframe> double-scales inside CSS zoom
+    function fixMapSize() {
+      const root = document.getElementById("page-root-container");
+      const z = root && root.style.zoom ? parseFloat(root.style.zoom) : 1;
+      container.style.position = "relative";
+      container.style.overflow = "hidden";
+      container.style.borderRadius = "24px";
+      iframe.style.position = "absolute";
+      iframe.style.top = "0";
+      iframe.style.left = "0";
+      iframe.style.border = "0";
+      iframe.style.display = "block";
+      iframe.style.borderRadius = "24px";
+      if (z && z < 1) {
+        const inv = 1 / z;
+        iframe.style.width = `${(inv * 100).toFixed(2)}%`;
+        iframe.style.height = `${(inv * 100).toFixed(2)}%`;
+        iframe.style.transform = `scale(${z})`;
+        iframe.style.transformOrigin = "top left";
+      } else {
+        iframe.style.width = "100%";
+        iframe.style.height = "100%";
+        iframe.style.transform = "";
+        iframe.style.transformOrigin = "";
+      }
+    }
+
+    fixMapSize();
+    window.addEventListener("resize", fixMapSize);
+
+    if (mapUrl) {
+      container.style.cursor = "pointer";
+      container.addEventListener("click", () => {
+        window.open(mapUrl, "_blank", "noopener,noreferrer");
+      });
+    }
   }
 
   // 5. Audio control
