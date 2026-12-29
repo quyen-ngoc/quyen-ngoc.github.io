@@ -470,46 +470,50 @@
     setInterval(update, 1000);
   }
 
-  // 4b. Open Google Maps link when clicking the map / "Xem chỉ đường" overlay + fix iframe zoom bug on mobile
+  // 4b. Move Google Map iframe OUTSIDE zoomed #page-root-container so Chrome renders it crisp & full-width on mobile
   function initMapLink() {
     const mapUrl = cfg.events && cfg.events.ceremony && cfg.events.ceremony.mapUrl;
     const iframe = document.querySelector('iframe[title="Google Map"]');
-    if (!iframe || !iframe.parentElement) return;
-    const container = iframe.parentElement;
+    const zenView = document.getElementById("zen-app-view");
+    const root = document.getElementById("page-root-container");
+    if (!iframe || !iframe.parentElement || !zenView || !root) return;
 
-    // Fix Chromium bug where cross-origin <iframe> double-scales inside CSS zoom
-    function fixMapSize() {
-      const root = document.getElementById("page-root-container");
-      const z = root && root.style.zoom ? parseFloat(root.style.zoom) : 1;
-      container.style.position = "relative";
-      container.style.overflow = "hidden";
-      container.style.borderRadius = "24px";
-      iframe.style.position = "absolute";
-      iframe.style.top = "0";
-      iframe.style.left = "0";
-      iframe.style.border = "0";
-      iframe.style.display = "block";
-      iframe.style.borderRadius = "24px";
-      if (z && z < 1) {
-        const inv = 1 / z;
-        iframe.style.width = `${(inv * 100).toFixed(2)}%`;
-        iframe.style.height = `${(inv * 100).toFixed(2)}%`;
-        iframe.style.transform = `scale(${z})`;
-        iframe.style.transformOrigin = "top left";
-      } else {
-        iframe.style.width = "100%";
-        iframe.style.height = "100%";
-        iframe.style.transform = "";
-        iframe.style.transformOrigin = "";
-      }
+    const mapBox = iframe.parentElement;
+    // Create a clean un-zoomed overlay wrapper inside #zen-app-view
+    const overlay = document.createElement("div");
+    overlay.id = "map-unzoomed-overlay";
+    overlay.style.cssText =
+      "position:absolute;z-index:51;border-radius:24px;overflow:hidden;box-shadow:0 6px 20px rgba(81,20,25,0.12);background:#eee;cursor:pointer;";
+
+    // Move the iframe into the un-zoomed wrapper at crisp 100% x 100%
+    iframe.style.cssText = "width:100%;height:100%;border:0;display:block;pointer-events:none;";
+    overlay.appendChild(iframe);
+
+    // Hide the old "Mở" / bounce button inside mapBox and add a clean pill button at bottom center
+    mapBox.innerHTML = "";
+    const btn = document.createElement("div");
+    btn.textContent = "Mở bản đồ chỉ đường";
+    btn.style.cssText =
+      "position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.96);color:#511419;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:700;font-family:BaskervilleBook,serif;box-shadow:0 3px 12px rgba(0,0,0,0.18);white-space:nowrap;pointer-events:none;";
+    overlay.appendChild(btn);
+    zenView.appendChild(overlay);
+
+    function positionOverlay() {
+      const zRect = zenView.getBoundingClientRect();
+      const bRect = mapBox.getBoundingClientRect();
+      if (bRect.width === 0 || bRect.height === 0) return;
+      overlay.style.left = `${bRect.left - zRect.left}px`;
+      overlay.style.top = `${bRect.top - zRect.top}px`;
+      overlay.style.width = `${bRect.width}px`;
+      overlay.style.height = `${bRect.height}px`;
     }
 
-    fixMapSize();
-    window.addEventListener("resize", fixMapSize);
+    positionOverlay();
+    window.addEventListener("resize", positionOverlay);
+    setTimeout(positionOverlay, 400);
 
     if (mapUrl) {
-      container.style.cursor = "pointer";
-      container.addEventListener("click", () => {
+      overlay.addEventListener("click", () => {
         window.open(mapUrl, "_blank", "noopener,noreferrer");
       });
     }
