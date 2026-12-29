@@ -5,46 +5,60 @@
 window.WEDDING_CONFIG = {
   // 1. Tiêu đề trang web (hiển thị trên tab trình duyệt)
   meta: {
-    title: "Thiệp Cưới Minh Đức & Thu Hà",
+    title: "Thiệp Cưới Nguyễn Quyền & Ngô Bích Ngọc",
   },
 
   // 2. Thông tin Cô Dâu & Chú Rể & Gia Đình
   couple: {
-    groomName: "Minh Đức",
-    brideName: "Thu Hà",
+    groomName: "Nguyễn Quyền",
+    brideName: "Ngô Bích Ngọc",
+    groomShortName: "Nguyễn Quyền",
+    brideShortName: "Bích Ngọc",
     groomParents: {
-      father: "Ông: Nguyễn Bá Hải",
-      mother: "Bà: Vũ Thu An",
-      address: "TP. Hà Nội",
+      father: "Ông: Nguyễn Văn Kháng",
+      mother: "Bà: Trần Thị Lan",
+      address: "TDP Vĩnh Kiều - Phường Đồng Nguyên - Tỉnh Bắc Ninh",
     },
     brideParents: {
-      father: "Ông: Nguyễn Văn Tài",
-      mother: "Bà: Lê Thị Thinh",
-      address: "TP. Hà Nội",
+      father: "Ông: Ngô Trọng Chiểu",
+      mother: "Bà: Trần Thị Liên",
+      address: "TDP Vĩnh Kiều - Phường Đồng Nguyên - Tỉnh Bắc Ninh",
     },
   },
 
   // 3. Thời gian & Địa điểm diễn ra ngày cưới (dùng cho đồng hồ đếm ngược & hiển thị)
   events: {
     // Định dạng ISO: YYYY-MM-DDTHH:mm:ss+07:00
-    countdownTarget: "2026-12-27T09:30:00+07:00",
+    countdownTarget: "2027-01-17T13:00:00+07:00",
     ceremony: {
       title: "Lễ Thành Hôn",
-      timeText: "09:30 - Chủ Nhật",
-      dateText: "27.12.2026",
-      lunarDateText: "(Tức ngày 17 tháng 10 năm Bính Ngọ)",
+      timeText: "13:00 - Chủ Nhật",
+      dateText: "17.01.2027",
+      lunarDateText: "(Tức ngày 10 tháng 12 năm Bính Ngọ)",
       venue: "TẠI TƯ GIA NHÀ TRAI",
-      address: "Số 1 Lương Yên - Bạch Đằng - Hà Nội",
-      mapUrl: "https://maps.google.com/?q=So+1+Luong+Yen+Bach+Dang+Ha+Noi",
+      address: "TDP Vĩnh Kiều - Phường Đồng Nguyên - Tỉnh Bắc Ninh",
+      mapUrl:
+        "https://www.google.com/maps/place/Khu+ph%E1%BB%91+V%C4%A9nh+Ki%E1%BB%81u+-+ph%C6%B0%E1%BB%9Dng+%C4%90%E1%BB%93ng+Nguy%C3%AAn+-+B%E1%BA%AFc+Ninh/data=!4m7!3m6!1s0x31350900684e8d6d:0x405c6a1459dea33d!8m2!3d21.1309008!4d105.9833449!16s%2Fg%2F11nc0cl32m!19sChIJbY1OaAAJNTERPaPeWRRqXEA?authuser=0&hl=vi&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
+    },
+    brideCeremony: {
+      title: "Lễ Vu Quy",
+      timeText: "13:00 - Chủ Nhật",
+      dateText: "17.01.2027",
+      lunarDateText: "(Tức ngày 10 tháng 12 năm Bính Ngọ)",
+      venue: "TẠI TƯ GIA NHÀ GÁI",
+      address: "TDP Vĩnh Kiều - Phường Đồng Nguyên - Tỉnh Bắc Ninh",
+      mapUrl:
+        "https://www.google.com/maps/place/Khu+ph%E1%BB%91+V%C4%A9nh+Ki%E1%BB%81u+-+ph%C6%B0%E1%BB%9Dng+%C4%90%E1%BB%93ng+Nguy%C3%AAn+-+B%E1%BA%AFc+Ninh/data=!4m7!3m6!1s0x31350900684e8d6d:0x405c6a1459dea33d!8m2!3d21.1309008!4d105.9833449!16s%2Fg%2F11nc0cl32m!19sChIJbY1OaAAJNTERPaPeWRRqXEA?authuser=0&hl=vi&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
     },
     party: {
-      title: "Bữa Tiệc Chung Vui",
-      timeText: "11:00 - Chủ Nhật",
-      dateText: "27.12.2026",
-      lunarDateText: "(Tức ngày 17 tháng 10 năm Bính Ngọ)",
-      venue: "TẠI TƯ GIA NHÀ GÁI",
-      address: "Số 1 Lương Yên - Bạch Đằng - Hà Nội",
-      mapUrl: "https://maps.google.com/?q=So+1+Luong+Yen+Bach+Dang+Ha+Noi",
+      title: "Bữa Cơm Thân Mật",
+      timeText: "17:00 - Thứ Bảy",
+      dateText: "16.01.2027",
+      lunarDateText: "(Tức ngày 09 tháng 12 năm Bính Ngọ)",
+      venue: "TẠI TƯ GIA",
+      address: "TDP Vĩnh Kiều - Phường Đồng Nguyên - Tỉnh Bắc Ninh",
+      mapUrl:
+        "https://www.google.com/maps/place/Khu+ph%E1%BB%91+V%C4%A9nh+Ki%E1%BB%81u+-+ph%C6%B0%E1%BB%9Dng+%C4%90%E1%BB%93ng+Nguy%C3%AAn+-+B%E1%BA%AFc+Ninh/data=!4m7!3m6!1s0x31350900684e8d6d:0x405c6a1459dea33d!8m2!3d21.1309008!4d105.9833449!16s%2Fg%2F11nc0cl32m!19sChIJbY1OaAAJNTERPaPeWRRqXEA?authuser=0&hl=vi&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1",
     },
   },
 
@@ -61,7 +75,7 @@ window.WEDDING_CONFIG = {
   },
   autoScroll: {
     enabled: true,
-    speed: 0.6, // Tốc độ cuộn (px mỗi frame, 0.5 - 1.5 là vừa)
+    speed: 1, // Tốc độ cuộn (px mỗi 25ms)
   },
 
   // 6. Cấu hình Google Apps Script Web App (1 link lưu vào 2 tab: rsvp & wish)

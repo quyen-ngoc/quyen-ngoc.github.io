@@ -87,6 +87,7 @@
     }
     initOpenButton();
     initCountdown();
+    initMapLink();
     initAudio();
     initRsvpForm();
     initToolbarAndWishesModal();
@@ -465,6 +466,19 @@
 
     update();
     setInterval(update, 1000);
+  }
+
+  // 4b. Open Google Maps link when clicking the map / "Xem chỉ đường" overlay
+  function initMapLink() {
+    const mapUrl = cfg.events && cfg.events.ceremony && cfg.events.ceremony.mapUrl;
+    if (!mapUrl) return;
+    const iframe = document.querySelector('iframe[title="Google Map"]');
+    if (!iframe || !iframe.parentElement) return;
+    const container = iframe.parentElement;
+    container.style.cursor = "pointer";
+    container.addEventListener("click", () => {
+      window.open(mapUrl, "_blank", "noopener,noreferrer");
+    });
   }
 
   // 5. Audio control
