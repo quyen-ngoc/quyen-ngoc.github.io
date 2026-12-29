@@ -455,7 +455,7 @@
       const minutes = Math.floor((diff / (1000 * 60)) % 60);
       const seconds = Math.floor((diff / 1000) % 60);
 
-      const nums = cdContainer.querySelectorAll(".cd-num, [data-cd-unit]");
+      const nums = cdContainer.querySelectorAll(".countdown-num, .cd-num, [data-cd-unit]");
       if (nums.length >= 4) {
         nums[0].textContent = String(days).padStart(2, "0");
         nums[1].textContent = String(hours).padStart(2, "0");
